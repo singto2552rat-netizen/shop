@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านสะดวกซื้อ สั่งจองสินค้า</title>
+<meta name="claude:search" content="เว็บไซต์สั่งจองสินค้าของร้านสะดวกซื้อ ร้านค้าในชุมชน ลูกค้าสมัครสมาชิก เลือกสินค้ากว่าพันรายการตามหมวด ใส่ตะกร้า แล้วโอนพร้อมเพย์หรือจองไว้จ่ายทีหลัง มารับที่ร้าน หน้าพนักงานมีแถบเมนูด้านข้าง ดูคำสั่งจอง สต๊อก ลูกค้า และตั้งค่าร้าน โทนสีเขียวและเหลืองบนพื้นครีม คล้ายแอปร้านค้าออนไลน์และแดชบอร์ดหลังบ้าน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== แถบบนของลูกค้า ===== -->
+<header class="ctop hide" id="ctop">
+  <div class="wrap ctop-in">
+    <a class="logo" href="#shop" id="logo"><span class="logo-mark" aria-hidden="true">ส</span><span id="logoName">ร้านสะดวกซื้อ</span></a>
+    <span class="chip" id="openChip"></span>
+    <nav class="cnav" id="cnav" aria-label="เมนูลูกค้า">
+      <a href="#shop" data-v="shop">สินค้า</a>
+      <a href="#orders" data-v="orders">คำสั่งจอง</a>
+      <a href="#account" data-v="account">บัญชี</a>
+    </nav>
+    <button class="cartbtn" id="cartBtn" aria-label="ตะกร้าสินค้า">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7Zm3 0V6a4 4 0 0 1 8 0v1"/></svg>
+      <span class="badge-c" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== กำลังโหลด / ผิดพลาด ===== -->
+  <section id="v-boot" class="view">
+    <div class="wrap boot"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="grid" id="bootGrid"></div></div>
+  </section>
+
+  <!-- ===== เข้าสู่ระบบ / สมัครสมาชิก ===== -->
+  <section id="v-auth" class="view hide">
+    <div class="auth">
+      <div class="auth-hero">
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <div class="auth-copy">
+          <span class="pill-y">สั่งก่อน รับไว ประมาณ 5 นาที</span>
+          <h1 id="authTitle">ร้านสะดวกซื้อ</h1>
+          <p>สินค้ากว่าพันรายการ ทั้งของใช้ เครื่องเขียน เครื่องดื่ม จองออนไลน์แล้วมารับที่ร้าน</p>
+          <dl class="info" id="authInfo"></dl>
+        </div>
+      </div>
+      <div class="auth-box">
+        <div class="seg" role="tablist" aria-label="ประเภทผู้ใช้">
+          <a href="#login" id="segC" role="tab">ลูกค้า</a>
+          <a href="#staff-login" id="segS" role="tab">พนักงาน</a>
+        </div>
+
+        <form id="loginF" novalidate>
+          <h2>เข้าสู่ระบบ</h2>
+          <div class="fi"><label for="lLogin">ชื่อผู้ใช้ หรือเบอร์โทร</label>
+            <input id="lLogin" autocomplete="username" autocapitalize="off" maxlength="15" required></div>
+          <div class="fi"><label for="lPass">รหัสผ่าน</label>
+            <div class="pw"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="lPass" aria-label="แสดงรหัสผ่าน">แสดง</button></div></div>
+          <p class="ferr" id="lErr" role="alert"></p>
+          <button class="btn g wide" id="lBtn">เข้าสู่ระบบ</button>
+          <p class="note c">ยังไม่มีบัญชี? <a href="#register">สมัครสมาชิก</a></p>
+          <p class="note c demo-only">โหมดทดลอง: ชื่อผู้ใช้ demo รหัสผ่าน 123456</p>
+        </form>
+
+        <form id="regF" class="hide" novalidate>
+          <h2>สมัครสมาชิก</h2>
+          <div class="fi"><label for="rName">ชื่อ-นามสกุล</label>
+            <input id="rName" autocomplete="name" required><p class="fm" id="rName-m"></p></div>
+          <div class="fi"><label for="rUser">ชื่อผู้ใช้ (3–15 ตัว)</label>
+            <input id="rUser" autocomplete="username" autocapitalize="off" maxlength="15" placeholder="เช่น somchai หรือ ต้น88" required><p class="fm" id="rUser-m">ใช้ตัวอักษรไทย อังกฤษ ตัวเลข หรือ _ ห้ามซ้ำกับคนอื่น</p></div>
+          <div class="fi"><label for="rTel">เบอร์โทรศัพท์มือถือ</label>
+            <input id="rTel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="08xxxxxxxx" required><p class="fm" id="rTel-m"></p></div>
+          <div class="fi"><label for="rId">เลขบัตรประจำตัวประชาชน 13 หลัก</label>
+            <input id="rId" name="ssn" inputmode="numeric" autocomplete="off" maxlength="13" required><p class="fm" id="rId-m">เก็บแบบเข้ารหัส แสดงเพียง 4 หลักท้าย ใช้ป้องกันการสมัครซ้ำ</p></div>
+          <div class="fi"><label for="rP1">รหัสผ่าน</label>
+            <div class="pw"><input id="rP1" type="password" autocomplete="new-password" required><button type="button" class="eye" data-eye="rP1" aria-label="แสดงรหัสผ่าน">แสดง</button></div>
+            <div class="meter" id="rP1-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="fm" id="rP1-m">อย่างน้อย 6 ตัว ผสมตัวเลขและตัวอักษรจะปลอดภัยกว่า</p></div>
+          <div class="fi"><label for="rP2">ยืนยันรหัสผ่าน</label>
+            <input id="rP2" type="password" autocomplete="new-password" required><p class="fm" id="rP2-m"></p></div>
+          <label class="check"><input type="checkbox" id="rOk"><span>ยอมรับ <button type="button" class="link" id="privBtn">นโยบายความเป็นส่วนตัวและเงื่อนไขการรับสินค้า</button></span></label>
+          <p class="ferr" id="rErr" role="alert"></p>
+          <button class="btn g wide" id="rBtn">สมัครสมาชิก</button>
+          <p class="note c">มีบัญชีแล้ว? <a href="#login">เข้าสู่ระบบ</a></p>
+        </form>
+
+        <form id="staffF" class="hide" novalidate>
+          <h2>เข้าสู่ระบบพนักงาน</h2>
+          <div class="fi"><label for="sUser">ชื่อผู้ใช้พนักงาน</label>
+            <input id="sUser" autocomplete="username" autocapitalize="off" required></div>
+          <div class="fi"><label for="sPass">รหัสผ่าน</label>
+            <div class="pw"><input id="sPass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="sPass" aria-label="แสดงรหัสผ่าน">แสดง</button></div></div>
+          <p class="ferr" id="sErr" role="alert"></p>
+          <button class="btn g wide" id="sBtn">เข้าสู่ระบบพนักงาน</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ลูกค้า: หน้าร้าน ===== -->
+  <section id="v-shop" class="view hide">
+    <div class="hero">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="wrap hero-in">
+        <div>
+          <span class="pill-y" id="heroPill">จัดเตรียมประมาณ 5 นาที</span>
+          <h1 id="hello">สวัสดี</h1>
+          <p class="hero-sub">เลือกสินค้า สั่งจอง แล้วมารับที่ร้าน</p>
+          <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="ค้นหาสินค้า ยี่ห้อ เช่น บรีส, สมุด" aria-label="ค้นหาสินค้า"></div>
+        </div>
+        <div class="stats" id="heroStats"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="notice hide" id="shopNote" role="status"></p>
+      <div class="chips" id="cats" aria-label="หมวดหมู่สินค้า"></div>
+      <div class="bar-tools">
+        <span class="note" id="resCount"></span>
+        <label class="tg"><input type="checkbox" role="switch" id="onlyAvail"><span class="tg-t" aria-hidden="true"></span><span>เฉพาะที่สั่งได้</span></label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="more" id="more"></div>
+    </div>
+  </section>
+
+  <!-- ===== ลูกค้า: คำสั่งจอง ===== -->
+  <section id="v-orders" class="view hide"><div class="wrap narrow">
+    <div class="ph"><h1>คำสั่งจองของฉัน</h1><button class="btn sm o" id="myRefresh">รีเฟรช</button></div>
+    <div id="myOrd"></div>
+  </div></section>
+
+  <!-- ===== ลูกค้า: บัญชี ===== -->
+  <section id="v-account" class="view hide"><div class="wrap narrow">
+    <div class="ph"><h1>บัญชีของฉัน</h1></div>
+    <div id="acct"></div>
+  </div></section>
+
+  <!-- ===== พนักงาน: หลังบ้าน ===== -->
+  <section id="v-staff" class="view hide">
+    <div class="admin">
+      <aside class="side" aria-label="เมนูพนักงาน">
+        <a class="logo light" href="#staff"><span class="logo-mark" aria-hidden="true">ส</span><span id="sideName">ร้านสะดวกซื้อ</span></a>
+        <nav class="snav" id="snav">
+          <a href="#staff" data-t="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2V4Zm3 5h6m-6 4h6"/></svg><span>คำสั่งจอง</span><b class="nb" id="nbOrders"></b></a>
+          <a href="#staff-stock" data-t="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8Zm0 0 8 4 8-4m-8 4v8"/></svg><span>สต๊อกสินค้า</span><b class="nb y" id="nbStock"></b></a>
+          <a href="#staff-customers" data-t="customers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m1-9.5a3 3 0 1 0 0-6m2 15.5c0-2.6-1.3-4.6-3-5.5"/></svg><span>ลูกค้า</span></a>
+          <a href="#staff-settings" data-t="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>ตั้งค่า</span></a>
+        </nav>
+        <div class="side-foot"><span id="staffName"></span><button class="btn sm ghost-l" data-out>ออกจากระบบ</button></div>
+      </aside>
+      <div class="smain">
+        <div class="sbar">
+          <h1 id="sTitle">คำสั่งจอง</h1>
+          <span class="note" id="sUpdated"></span>
+          <button class="btn sm o" id="sRefresh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>รีเฟรช</button>
+        </div>
+
+        <div id="p-orders" class="pane">
+          <div class="kpis" id="kpi"></div>
+          <div class="chips" id="of"></div>
+          <div id="ordL"></div>
+        </div>
+
+        <div id="p-stock" class="pane hide">
+          <details class="card add"><summary>เพิ่มสินค้าใหม่</summary>
+            <form id="addF" class="fgrid" novalidate>
+              <div class="fi"><label for="aName">ชื่อสินค้า</label><input id="aName" required></div>
+              <div class="fi"><label for="aCat">หมวดหมู่</label><input id="aCat" list="catList" required></div>
+              <div class="fi"><label for="aBrand">ยี่ห้อ</label><input id="aBrand"></div>
+              <div class="fi"><label for="aSize">ขนาด</label><input id="aSize"></div>
+              <div class="fi"><label for="aPrice">ราคา (บาท)</label><input id="aPrice" type="number" min="0" step="0.25" required></div>
+              <div class="fi"><label for="aStock">คงเหลือ (เว้นว่าง = ไม่นับสต๊อก)</label><input id="aStock" type="number" min="0"></div>
+              <div class="full" id="aImgWrap"></div>
+              <label class="tg"><input type="checkbox" role="switch" id="aCold"><span class="tg-t" aria-hidden="true"></span><span>ของแช่เย็น</span></label>
+              <label class="tg"><input type="checkbox" role="switch" id="aOnline" checked><span class="tg-t" aria-hidden="true"></span><span>ขายออนไลน์</span></label>
+              <p class="ferr full" id="aErr" role="alert"></p>
+              <button class="btn g" id="aBtn">เพิ่มสินค้า</button>
+            </form>
+          </details>
+          <datalist id="catList"></datalist>
+          <div class="tools">
+            <input id="sq" type="search" placeholder="ค้นหาชื่อ ยี่ห้อ หรือรหัส" aria-label="ค้นหาสินค้าในสต๊อก">
+            <select id="sf" aria-label="ตัวกรองสต๊อก">
+              <option value="all">ทั้งหมด</option>
+              <option value="low">ใกล้หมด / หมด</option>
+              <option value="untracked">ยังไม่ระบุจำนวน</option>
+              <option value="price">ต้องแก้ราคา (หลายราคา/ไม่มีราคา)</option>
+              <option value="cold">ของแช่เย็น</option>
+              <option value="offline">ไม่ขายออนไลน์</option>
+            </select>
+            <select id="sc" aria-label="หมวดหมู่"><option value="">ทุกหมวด</option></select>
+          </div>
+          <div class="card tcard"><table class="stack"><thead><tr><th>รหัส</th><th>สินค้า</th><th>หมวด</th><th class="num">ราคา</th><th class="num">คงเหลือ</th><th>จัดการ</th></tr></thead><tbody id="stockB"></tbody></table></div>
+          <div class="pager" id="pager"></div>
+        </div>
+
+        <div id="p-customers" class="pane hide">
+          <div class="tools"><input id="cq" type="search" placeholder="ค้นหาชื่อผู้ใช้ ชื่อ หรือเบอร์โทร" aria-label="ค้นหาลูกค้า"></div>
+          <div class="card tcard"><table class="stack"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อ</th><th>เบอร์โทร</th><th>บัตร</th><th class="num">เครดิต</th><th>ประวัติ</th><th>การชำระ</th><th>จัดการ</th></tr></thead><tbody id="custB"></tbody></table></div>
+        </div>
+
+        <div id="p-settings" class="pane hide">
+          <div class="card">
+            <h2>ข้อมูลร้าน</h2>
+            <form id="setF" class="fgrid" novalidate>
+              <label class="tg full big"><input type="checkbox" role="switch" id="setAccept"><span class="tg-t" aria-hidden="true"></span><span>เปิดรับคำสั่งจองออนไลน์</span></label>
+              <div class="fi"><label for="setName">ชื่อร้าน</label><input id="setName" required></div>
+              <div class="fi"><label for="setTel">เบอร์โทรร้าน</label><input id="setTel" inputmode="tel"></div>
+              <div class="fi"><label for="setOpen">เวลาเปิด</label><input id="setOpen" type="time" required></div>
+              <div class="fi"><label for="setClose">เวลาปิด</label><input id="setClose" type="time" required></div>
+              <div class="fi full"><label for="setAddr">ที่ตั้งร้าน</label><input id="setAddr"></div>
+              <div class="fi full"><label for="setPP">พร้อมเพย์ของร้าน: เบอร์มือถือ 10 หลัก, เลข 13 หลัก หรือเลข e-Wallet 15 หลัก (เลขที่อ้างอิงใต้ QR ของ K PLUS)</label><input id="setPP" inputmode="numeric" maxlength="15"><p class="fm" id="setPP-m"></p></div>
+              <div class="fi"><label for="setPrep">เวลาจัดเตรียม (นาที)</label><input id="setPrep" type="number" min="0"></div>
+              <div class="fi"><label for="setLate">ถือว่ามาช้าหลังพร้อมรับ (นาที)</label><input id="setLate" type="number" min="0"></div>
+              <div class="fi"><label for="setNoshow">คืนของเข้าที่หลังพร้อมรับ (นาที)</label><input id="setNoshow" type="number" min="1"></div>
+              <div class="fi"><label for="setLow">แจ้งใกล้หมดเมื่อเหลือไม่เกิน (ชิ้น)</label><input id="setLow" type="number" min="0"></div>
+              <p class="ferr full" id="setErr" role="alert"></p>
+              <button class="btn g" id="setBtn">บันทึกข้อมูลร้าน</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>บัญชีพนักงาน</h2>
+            <p class="note">พนักงานทุกคนแก้ไขสต๊อกและหลังบ้านได้ทั้งหมด</p>
+            <div id="staffL"></div>
+            <form id="stfF" class="fgrid" novalidate>
+              <div class="fi"><label for="nUser">ชื่อผู้ใช้ใหม่ (a-z, 0-9)</label><input id="nUser" autocapitalize="off" required></div>
+              <div class="fi"><label for="nName">ชื่อที่แสดง</label><input id="nName" required></div>
+              <div class="fi"><label for="nPass">รหัสผ่าน (อย่างน้อย 8 ตัว)</label><input id="nPass" type="password" autocomplete="new-password" required>
+                <div class="meter" id="nPass-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="fm" id="nPass-m"></p></div>
+              <p class="ferr full" id="stfErr" role="alert"></p>
+              <button class="btn g" id="stfBtn">เพิ่มพนักงาน</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2>เปลี่ยนรหัสผ่านของฉัน</h2>
+            <form id="pwF" class="fgrid" novalidate>
+              <div class="fi"><label for="myPass">รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)</label><input id="myPass" type="password" autocomplete="new-password" required>
+                <div class="meter" id="myPass-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="fm" id="myPass-m"></p></div>
+              <p class="ferr full" id="pwErr" role="alert"></p>
+              <button class="btn g" id="pwBtn">เปลี่ยนรหัสผ่าน</button>
+            </form>
+          </div>
+          <div class="card demo-only">
+            <h2>ข้อมูลโหมดทดลอง</h2>
+            <p class="note">ตอนนี้ยังไม่ได้เชื่อม Google Sheets ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์เครื่องนี้ ดูวิธีเชื่อมในไฟล์คู่มือ</p>
+            <button class="hold" data-hold="resetDemo"><span class="hf"></span><span class="hl">กดค้างเพื่อล้างข้อมูลทดลอง</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- แถบล่างบนมือถือ (ลูกค้า) -->
+<nav class="bnav hide" id="bnav" aria-label="เมนูหลัก">
+  <a href="#shop" data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 4l8 6v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9Z"/></svg><span>สินค้า</span></a>
+  <a href="#orders" data-v="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2V4Zm3 5h6m-6 4h6"/></svg><span>คำสั่งจอง</span></a>
+  <button id="bCart" aria-label="ตะกร้าสินค้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7Zm3 0V6a4 4 0 0 1 8 0v1"/></svg><span>ตะกร้า</span><b class="badge-c" id="cartCount2">0</b></button>
+  <a href="#account" data-v="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>บัญชี</span></a>
+</nav>
+
+<footer class="foot hide" id="foot"><div class="wrap" id="footIn"></div></footer>
+
+<div class="sheet hide" id="sheet"><div class="sheet-c" id="sheetC" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data-demo.js"></script>
+<script src="js/category-art.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
